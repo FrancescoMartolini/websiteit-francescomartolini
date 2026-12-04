@@ -1069,6 +1069,32 @@ a:hover {
   from { opacity: 0; }
 }
 
+/* Posizione dei nodi (in % del riquadro 560 × 560). Niente stili inline: la policy di sicurezza li vieta. */
+.node[data-node="web"] {
+  --x: 25.2%;
+  --y: 32.7%;
+}
+.node[data-node="it"] {
+  --x: 74.8%;
+  --y: 32.7%;
+}
+.node[data-node="progetti"] {
+  --x: 50%;
+  --y: 80.4%;
+}
+.node[data-node="contatti"] {
+  --x: 50%;
+  --y: 12.5%;
+}
+.node[data-node="doc"] {
+  --x: 18.2%;
+  --y: 61.6%;
+}
+.node[data-node="chi"] {
+  --x: 81.8%;
+  --y: 61.6%;
+}
+
 /* Nodo centrale: sono io */
 .node-center {
   position: absolute;

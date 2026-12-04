@@ -26,12 +26,12 @@ Header e footer sono ripetuti in ogni pagina (sito statico senza build): se camb
 
 ## Schema delle aree (hero)
 
-Lo schema nell'hero è composto da due livelli: un SVG (`.schema-art`) con cerchi e linee, e i nodi, che sono normali link HTML posizionati in percentuale (`--x`, `--y` in `index.html`).
+Lo schema nell'hero è composto da due livelli: un SVG (`.schema-art`) con cerchi e linee, e i nodi, che sono normali link HTML posizionati in percentuale (variabili `--x` e `--y` in `assets/css/style.css`, regole `.node[data-node="…"]`).
 
 - Clic, tocco e tastiera aprono la pagina dell'area. Senza JavaScript lo schema funziona come un elenco di link.
 - Su desktop (mouse o penna) i tre nodi principali si possono trascinare al centro: rilasciati vicino al nodo FM aprono la pagina, altrimenti tornano al loro posto. Su touch il trascinamento è disattivato.
 - I nodi principali sono Sviluppo web, Sistemista IT e Progetti; quelli minori Contatti, Chi sono e Documentazione. Il sito fotografico `francescomartolini.art` compare solo come progetto in `progetti.html`.
-- Per aggiungere o spostare un nodo, modifica il blocco `.schema` e la riga corrispondente in `.s-lines` (stesse coordinate, su una griglia 560 × 560).
+- Per aggiungere o spostare un nodo, modifica il blocco `.schema` in `index.html`, la regola `.node[data-node="…"]` in `style.css` e la riga corrispondente in `.s-lines` (stesse coordinate, su una griglia 560 × 560).
 - L'animazione di apertura (linee che si tracciano) è disattivata con `prefers-reduced-motion`.
 
 ## Anteprima in locale
@@ -91,3 +91,7 @@ Collega il repository GitHub a Cloudflare Pages con:
 - Build output directory: `/`
 
 Il dominio si collega da Cloudflare solo dopo la tua decisione.
+
+## Sicurezza: niente stili o script inline
+
+`_headers` imposta una Content-Security-Policy che consente solo risorse dello stesso sito. Per questo nelle pagine **non** vanno usati attributi `style="…"`, tag `<style>` o script scritti dentro l'HTML: il browser li blocca (sintomo tipico: elementi accatastati o fuori posto). Mettili sempre in `assets/css/style.css` o `assets/js/main.js`. Su GitHub Pages `_headers` viene ignorato, quindi il problema si vede solo su Cloudflare.
