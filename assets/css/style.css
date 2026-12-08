@@ -738,10 +738,14 @@ a:hover {
 .project-link {
   margin-top: auto;
   padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
 }
 .project-link a {
   font-size: var(--t-sm);
 }
+
 .thumb {
   aspect-ratio: 16 / 10;
   display: flex;
@@ -1766,4 +1770,186 @@ a:hover {
 @media (max-width: 62rem) {
   .soft { grid-template-columns: 1fr; }
   .soft li { padding-right: 0; }
+}
+
+/* ==========================================================================
+   Laboratorio virtuale: schema di rete e terminale dimostrativo
+   ========================================================================== */
+
+.topo-wrap {
+  margin-top: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--grigio);
+  border-radius: var(--raggio-lg);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+.topo {
+  width: 100%;
+  height: auto;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.topo-bus {
+  fill: var(--grigio);
+}
+.topo-links path {
+  stroke: var(--linea);
+  stroke-width: 2;
+  fill: none;
+}
+.topo-node {
+  cursor: pointer;
+}
+.topo-dot {
+  fill: var(--verde);
+  stroke: var(--superficie);
+  stroke-width: 4;
+  transition: fill 0.15s;
+}
+.topo-icon {
+  fill: none;
+  stroke: var(--avorio);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.topo-label {
+  font-family: var(--font-titoli);
+  font-weight: 700;
+  font-size: 15px;
+  fill: var(--grafite);
+}
+.topo-sub {
+  font-family: var(--font-testo);
+  font-size: 12px;
+  fill: var(--testo-secondario);
+}
+.topo-node:hover .topo-dot,
+.topo-node:focus-visible .topo-dot {
+  fill: var(--verde-profondo);
+}
+.topo-node:focus-visible {
+  outline: none;
+}
+.topo-node:focus-visible .topo-dot {
+  stroke: var(--grafite);
+}
+
+/* Terminale */
+.term {
+  display: none;
+  margin-top: 1.5rem;
+  max-width: 52rem;
+}
+.term.is-ready {
+  display: block;
+}
+.term-fallback {
+  margin-top: 1.5rem;
+  font-size: var(--t-sm);
+  color: var(--testo-secondario);
+}
+.js .term-fallback {
+  display: none;
+}
+.term-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.term-tabs button {
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--grigio);
+  background: transparent;
+  color: var(--grafite);
+  cursor: pointer;
+}
+.term-tabs button[aria-pressed="true"] {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--avorio);
+}
+.term-screen {
+  height: 20rem;
+  overflow-y: auto;
+  background: #161a17;
+  color: #d9e4de;
+  border-radius: var(--raggio-lg) var(--raggio-lg) 0 0;
+  padding: 1rem 1.1rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+.term-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term-note {
+  color: var(--verde-chiaro);
+}
+.term-cmd {
+  color: #ffffff;
+  margin-top: 0.6rem;
+}
+.term-err {
+  color: #f0b7a8;
+}
+.term-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #0f120f;
+  border-radius: 0 0 var(--raggio-lg) var(--raggio-lg);
+  padding: 0.75rem 1.1rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+.term-prompt {
+  color: var(--verde-chiaro);
+  white-space: nowrap;
+}
+.term-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font: inherit;
+}
+.term-input:focus-visible {
+  outline: 2px solid var(--verde-chiaro);
+  outline-offset: 4px;
+}
+.term-hint {
+  margin-top: 1rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+.term-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.term-suggest button {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--raggio);
+  border: 1px solid var(--grigio);
+  background: var(--superficie);
+  color: var(--grafite);
+  cursor: pointer;
+  text-align: left;
+}
+.term-suggest button:hover {
+  border-color: var(--verde);
+}
+@media (max-width: 36rem) {
+  .term-prompt { display: none; }
 }

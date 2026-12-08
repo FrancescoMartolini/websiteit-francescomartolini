@@ -95,3 +95,12 @@ Il dominio si collega da Cloudflare solo dopo la tua decisione.
 ## Sicurezza: niente stili o script inline
 
 `_headers` imposta una Content-Security-Policy che consente solo risorse dello stesso sito. Per questo nelle pagine **non** vanno usati attributi `style="…"`, tag `<style>` o script scritti dentro l'HTML: il browser li blocca (sintomo tipico: elementi accatastati o fuori posto). Mettili sempre in `assets/css/style.css` o `assets/js/main.js`. Su GitHub Pages `_headers` viene ignorato, quindi il problema si vede solo su Cloudflare.
+
+## Laboratorio virtuale
+
+`laboratorio.html` contiene lo schema della rete di prova (SVG inline, ogni macchina rimanda al passaggio del caso 1 in `doc-dominio-ufficio.html`) e un **terminale dimostrativo**. Il terminale è simulato: non esegue nulla, mostra risposte scritte a mano con nomi inventati (`studiodemo.test`, `192.168.10.x`).
+
+- I comandi stanno in `assets/js/terminal.js`, oggetto `ENVS` (Windows Server, Windows 11, Linux). Ogni comando ha `cmd`, `desc` e `out` (righe di risposta). Per aggiungerne uno basta una voce in più; elimina quelli che non sai spiegare.
+- Senza JavaScript il terminale non compare e resta una nota di spiegazione.
+- Screenshot e video del caso 1: segui i segnaposto in `doc-dominio-ufficio.html`. Il video va in `assets/video/` (MP4 H.264 breve e compresso) con `<video controls preload="none">`. Niente YouTube/iframe: la CSP li blocca.
+- Negli screenshot non mostrare nomi reali, licenze, password o indirizzi di clienti.

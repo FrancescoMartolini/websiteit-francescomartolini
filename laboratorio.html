@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Laboratorio virtuale — Francesco Martolini</title>
+  <meta name="description" content="Il laboratorio del caso 1: schema della rete dimostrativa e terminale simulato con i comandi dei vari ambienti.">
+  <meta name="theme-color" content="#F5F4EF">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Laboratorio virtuale — Francesco Martolini">
+  <meta property="og:description" content="Il laboratorio del caso 1: schema della rete dimostrativa e terminale simulato con i comandi dei vari ambienti.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:image:alt" content="Francesco Martolini — Sviluppo web e consulenza IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--
+    TODO dopo la scelta del dominio (da ripetere in ogni pagina .html):
+    canonical, og:url, og:image con percorso assoluto, sitemap.xml e riga Sitemap in robots.txt.
+  -->
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/terminal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Francesco Martolini, torna alla home">Francesco Martolini</a>
+
+      <nav class="site-nav" id="menu" aria-label="Principale">
+        <ul class="nav-list">
+          <li><a href="sviluppo-web.html">Sviluppo web</a></li>
+          <li><a href="consulenza-it.html" aria-current="true">Sistemista IT</a></li>
+          <li><a href="progetti.html">Progetti</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary btn-sm header-cta" href="contatti.html">Contattami</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+    <main id="contenuto">
+    <section class="section first" aria-labelledby="titolo-lab">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <a href="consulenza-it.html">Sistemista IT</a> <span aria-hidden="true">/</span> <a href="documentazione.html">Documentazione</a> <span aria-hidden="true">/</span> <span>Laboratorio</span></nav>
+        <p class="section-label">Sistemista IT</p>
+        <h1 id="titolo-lab">Laboratorio virtuale</h1>
+        <p class="lead">Un ambiente di prova che ho costruito per documentare i casi studio. Nomi, domini e indirizzi sono inventati: non è un sistema collegato a clienti reali.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titolo-schema">
+      <div class="wrap">
+        <p class="section-label">La rete</p>
+        <h2 id="titolo-schema" class="h-sub">Schema dell'ambiente</h2>
+        <p class="lead">Clicca una macchina per aprire il passaggio del caso 1 in cui la configuro.</p>
+        <div class="topo-wrap">
+      <svg class="topo" viewBox="0 0 640 340" role="group" aria-labelledby="topo-t">
+        <title id="topo-t">Schema della rete del laboratorio: un server di dominio collegato a due postazioni e a un server web</title>
+        <rect x="70" y="170" width="500" height="14" rx="7" class="topo-bus"/>
+        <text x="320" y="206" class="topo-sub" text-anchor="middle">rete isolata 192.168.10.0/24</text>
+        <g class="topo-links"><path d="M120 130V170M320 130V170M520 130V170M220 184V230M420 184V230"/></g>
+        <a class="topo-node" href="doc-dominio-ufficio.html#step-2" transform="translate(120 50)">
+          <circle r="34" class="topo-dot"/>
+          <use href="assets/img/sprite.svg#i-server" x="-14" y="-14" width="28" height="28" class="topo-icon"/>
+          <text y="56" class="topo-label" text-anchor="middle">DC01</text>
+          <text y="74" class="topo-sub" text-anchor="middle">Windows Server</text>
+        </a>
+        <a class="topo-node" href="doc-dominio-ufficio.html#step-1" transform="translate(320 50)">
+          <circle r="34" class="topo-dot"/>
+          <use href="assets/img/sprite.svg#i-network" x="-14" y="-14" width="28" height="28" class="topo-icon"/>
+          <text y="56" class="topo-label" text-anchor="middle">WEB01</text>
+          <text y="74" class="topo-sub" text-anchor="middle">Ubuntu · Nginx</text>
+        </a>
+        <a class="topo-node" href="doc-dominio-ufficio.html#step-1" transform="translate(520 50)">
+          <circle r="34" class="topo-dot"/>
+          <use href="assets/img/sprite.svg#i-network" x="-14" y="-14" width="28" height="28" class="topo-icon"/>
+          <text y="56" class="topo-label" text-anchor="middle">Firewall</text>
+          <text y="74" class="topo-sub" text-anchor="middle">rete isolata</text>
+        </a>
+        <a class="topo-node" href="doc-dominio-ufficio.html#step-3" transform="translate(220 264)">
+          <circle r="34" class="topo-dot"/>
+          <use href="assets/img/sprite.svg#i-monitor" x="-14" y="-14" width="28" height="28" class="topo-icon"/>
+          <text y="56" class="topo-label" text-anchor="middle">PC-01</text>
+          <text y="74" class="topo-sub" text-anchor="middle">Windows 11</text>
+        </a>
+        <a class="topo-node" href="doc-dominio-ufficio.html#step-3" transform="translate(420 264)">
+          <circle r="34" class="topo-dot"/>
+          <use href="assets/img/sprite.svg#i-monitor" x="-14" y="-14" width="28" height="28" class="topo-icon"/>
+          <text y="56" class="topo-label" text-anchor="middle">PC-02</text>
+          <text y="74" class="topo-sub" text-anchor="middle">Windows 11</text>
+        </a>
+      </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titolo-term">
+      <div class="wrap">
+        <p class="section-label">Provalo</p>
+        <h2 id="titolo-term" class="h-sub">Terminale dimostrativo</h2>
+        <p class="lead">I comandi che uso nei vari ambienti, con risposte simulate scritte da me: serve a mostrare cosa conosco, non è una macchina reale.</p>
+
+        <div class="term" data-terminal>
+          <div class="term-tabs" role="group" aria-label="Ambiente">
+            <button type="button" data-env="server" aria-pressed="true">Windows Server</button>
+            <button type="button" data-env="client" aria-pressed="false">Windows 11</button>
+            <button type="button" data-env="linux" aria-pressed="false">Linux</button>
+          </div>
+          <div class="term-screen" role="log" aria-label="Output del terminale"></div>
+          <form class="term-form" autocomplete="off">
+            <label class="visually-hidden" for="term-in">Comando</label>
+            <span class="term-prompt" aria-hidden="true"></span>
+            <input id="term-in" class="term-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off">
+          </form>
+          <p class="term-hint">Comandi pronti:</p>
+          <ul class="term-suggest"></ul>
+        </div>
+        <p class="term-fallback">Questa sezione richiede JavaScript. Elenco dei comandi nella documentazione del <a href="doc-dominio-ufficio.html">caso 1</a>.</p>
+      </div>
+    </section>
+      <section class="section" aria-labelledby="titolo-casi">
+      <div class="wrap">
+        <div class="projects-head">
+          <p class="section-label">Dentro il laboratorio</p>
+          <h2 id="titolo-casi">I casi</h2>
+          <p>Ogni caso usa questo ambiente. Puoi aprirli uno alla volta anche dalla <a href="documentazione.html">documentazione tecnica</a>.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project">
+            <p class="project-tags"><span class="tag">Caso 1</span><span class="tag">IT</span></p>
+            <h3>Dominio e gestione centralizzata di un piccolo ufficio</h3>
+            <p>Active Directory, DNS, DHCP e policy di gruppo per uno studio con 8 postazioni.</p>
+            <p class="project-link"><a class="link-arrow" href="doc-dominio-ufficio.html">Apri il caso <span class="arrow" aria-hidden="true">↗</span></a></p>
+          </article>
+          <article class="project is-pending">
+            <p class="project-tags"><span class="tag">Caso 2</span><span class="tag">IT</span><span class="tag">In preparazione</span></p>
+            <h3>Backup e ripristino</h3>
+            <p>Backup di un piccolo ambiente e prova di ripristino documentata.</p>
+          </article>
+          <article class="project is-pending">
+            <p class="project-tags"><span class="tag">Caso 3</span><span class="tag">IT</span><span class="tag">In preparazione</span></p>
+            <h3>Server web con HTTPS</h3>
+            <p>Nginx su Linux con redirect a HTTPS e certificato.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><strong>Francesco Martolini</strong> · Sviluppo web · Sistemista IT · Toscana, Italia</span>
+      <span class="footer-links"><a href="https://github.com/FrancescoMartolini" target="_blank" rel="noopener">GitHub</a> <a href="https://it.linkedin.com/in/francescomartolini" target="_blank" rel="noopener">LinkedIn</a> <a href="privacy.html">Privacy</a> <span>© 2026</span></span>
+    </div>
+  </footer>
+</body>
+</html>
